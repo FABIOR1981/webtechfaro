@@ -1,0 +1,72 @@
+@font-face { font-family: Familjen; src: url(../fuentes/familjen.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --noche: #0f2c3f;
+  --mar: #24495c;
+  --niebla: #eef3f2;
+  --tinta: #132530;
+  --luz: #ffc857;
+  --rojo: #d9483b;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.075rem/1.55 Familjen, system-ui, sans-serif; background: var(--niebla); color: var(--tinta); }
+.ancho { width: min(1040px, 100% - 40px); margin-inline: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.015em; }
+h3 { font-size: 1.3rem; line-height: 1.25; }
+
+.portada { position: relative; overflow: hidden; background: var(--noche); color: var(--niebla); }
+.paisaje { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 30%; }
+/* Oscurece solo el lado del texto para que se lea sin tapar el faro */
+.portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 20 34 / 0.88) 25%, rgb(8 20 34 / 0.45) 55%, transparent 72%); }
+nav, .hero { position: relative; z-index: 1; }
+nav { display: flex; gap: 28px; align-items: center; padding-block: 22px; }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--luz); }
+.marca { display: flex; gap: 10px; align-items: center; margin-right: auto; font-weight: 700; font-size: 1.35rem; }
+.hero { display: flex; align-items: center; min-height: min(620px, 76vh); padding-bottom: 72px; }
+.hero > div { max-width: 560px; }
+.hero p { max-width: 34ch; margin-block: 22px 32px; font-size: 1.25rem; color: #d6e3e8; }
+
+.boton { display: inline-block; border: 0; border-radius: 6px; padding: 14px 24px; background: var(--luz); color: var(--noche); font: 700 1.05rem Familjen, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.boton:hover { background: #ffd987; }
+
+.servicios { padding-block: 88px; }
+.servicios h2 { margin-bottom: 36px; }
+.servicios article { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px 40px; padding-block: 28px; border-top: 2px solid #cbd9d8; }
+.servicios h3 { grid-row: span 2; }
+.ejemplo { color: #3f6272; font-size: 1rem; }
+
+.proceso { background: #fff; padding-block: 80px; }
+.proceso ol { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: paso; }
+.proceso li { counter-increment: paso; border-top: 4px solid var(--mar); padding-top: 18px; }
+.proceso li::before { content: counter(paso); display: block; font-size: 2.2rem; font-weight: 700; color: var(--rojo); line-height: 1; margin-bottom: 12px; }
+.proceso p { margin-top: 8px; font-size: 1rem; }
+
+.contacto { background: var(--noche); color: var(--niebla); padding-block: 88px; }
+.contacto p { margin-block: 14px 28px; color: #c3d4da; }
+.correo { display: block; width: fit-content; margin-bottom: 28px; font-size: clamp(1.6rem, 6vw, 3.4rem); font-weight: 700; color: var(--luz); overflow-wrap: anywhere; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+footer { padding-block: 26px; font-size: 0.95rem; color: #3f6272; }
+
+@media (max-width: 760px) {
+  nav { gap: 16px; font-size: 0.95rem; }
+  nav a[href="#servicios"] { display: none; }
+  .portada { display: flex; flex-direction: column; }
+  .portada::after { display: none; }
+  .paisaje { order: 1; position: static; height: 300px; object-position: 80% 30%; mask-image: linear-gradient(transparent, #000 25%); }
+  nav { order: 0; }
+  .hero { min-height: 0; padding-block: 16px 0; }
+  .servicios, .proceso, .contacto { padding-block: 56px; }
+  .servicios article { grid-template-columns: 1fr; }
+  .servicios h3 { grid-row: auto; }
+  .proceso ol { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

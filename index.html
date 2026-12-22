@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechFaRo · Software a medida en Uruguay</title>
+  <meta name="description" content="TechFaRo desarrolla herramientas web a medida: selección de personal, informes, reservas, sitios institucionales y control interno.">
+  <meta name="theme-color" content="#0f2c3f">
+  <link rel="icon" href="img/faro.svg" type="image/svg+xml">
+  <link rel="preload" href="img/faro.webp" as="image">
+  <link rel="preload" href="fuentes/familjen.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="portada">
+    <img class="paisaje" src="img/faro.webp" alt="" width="1376" height="768" fetchpriority="high">
+    <nav class="ancho">
+      <a class="marca" href="./"><img src="img/faro.svg" alt="" width="28" height="28">TechFaRo</a>
+      <a href="#servicios">Qué hacemos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="ancho hero">
+      <div>
+        <h1>Herramientas web hechas para tu forma de trabajar</h1>
+        <p>Cuando las planillas y los mensajes ya no alcanzan, armamos el sistema que ordena tu trabajo.</p>
+        <a class="boton" href="#contacto">Contanos qué necesitás</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="servicios" class="ancho servicios">
+      <h2>Qué hacemos</h2>
+      <article>
+        <h3>Selección de personal y evaluación</h3>
+        <p>Seguimiento de llamados por etapa, pruebas y dinámicas por cargo, corrección y puntajes.</p>
+        <p class="ejemplo">Del primer postulante al informe final en el mismo lugar.</p>
+      </article>
+      <article>
+        <h3>Generadores de informes</h3>
+        <p>Formularios que arman informes con tu formato, gráficos y firmas, listos en Word.</p>
+        <p class="ejemplo">Se carga una vez y el documento sale prolijo.</p>
+      </article>
+      <article>
+        <h3>Reservas y agendas</h3>
+        <p>Turnos y alquiler de salas o consultorios, con usuarios, cobros y bloqueos.</p>
+        <p class="ejemplo">Cada persona reserva desde el celular y vos ves todo.</p>
+      </article>
+      <article>
+        <h3>Sitios web institucionales</h3>
+        <p>Páginas claras para mostrar tu empresa, tus servicios y cómo contactarte.</p>
+        <p class="ejemplo">Se ven bien en computadora y en celular.</p>
+      </article>
+      <article>
+        <h3>Control interno</h3>
+        <p>Stock, asistencia, gestión de normas y estado de tus sitios web.</p>
+        <p class="ejemplo">Lo que hoy revisás a mano, a la vista.</p>
+      </article>
+    </section>
+
+    <section class="proceso">
+      <div class="ancho">
+        <h2>Cómo trabajamos</h2>
+        <ol>
+          <li><h3>Conversamos</h3><p>Nos contás cómo trabajás hoy y qué te frena.</p></li>
+          <li><h3>Te mostramos un prototipo</h3><p>Lo probás antes de que esté terminado.</p></li>
+          <li><h3>Ajustamos</h3><p>Cambiamos lo que haga falta con tus comentarios.</p></li>
+          <li><h3>Publicamos</h3><p>Queda en línea y te explicamos cómo usarlo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+      <div class="ancho">
+        <h2>Contanos qué necesitás</h2>
+        <p>Escribinos con dos o tres líneas sobre tu idea o tu problema.</p>
+        <a class="correo" href="mailto:techfaro@gmail.com?subject=Consulta%20desde%20la%20web">techfaro@gmail.com</a>
+        <button type="button" class="boton" id="copiar">Copiar correo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ancho">TechFaRo, Montevideo, Uruguay. © 2026</footer>
+  <script src="js/principal.js"></script>
+</body>
+</html>
