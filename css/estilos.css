@@ -33,13 +33,27 @@ nav a:hover { color: var(--luz); }
 .hero > div { max-width: 560px; }
 .hero p { max-width: 34ch; margin-block: 22px 32px; font-size: 1.25rem; color: #d6e3e8; }
 
+.muestras { background: #0c1a2d; color: var(--niebla); padding-block: 40px 56px; }
+.muestras h2 { margin-bottom: 8px; }
+.muestra { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; padding-block: 44px; }
+.muestra:nth-of-type(even) { grid-template-columns: 1.25fr 1fr; }
+.muestra:nth-of-type(even) > div { order: 2; }
+.muestra h3 { font-size: 1.8rem; margin-bottom: 14px; }
+.muestra p { color: #d6e3e8; }
+.muestra .ejemplo { margin-top: 14px; color: var(--luz); }
+.pantalla { display: block; border-radius: 10px; overflow: hidden; background: #fff; border-top: 26px solid #1c3550; box-shadow: 0 0 0 1px #24495c, 0 24px 60px rgb(0 0 0 / 0.45); }
+.pantalla img { display: block; width: 100%; height: auto; }
+.aclaracion { color: #8fadbd; font-size: 0.95rem; text-align: center; }
+
+.otros { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; padding-block: 72px; }
+.otros h2 { grid-column: 1 / -1; }
+.otros article { border-top: 2px solid #cbd9d8; padding-top: 20px; }
+.otros h3 { margin-bottom: 8px; }
+.ejemplo { color: #3f6272; font-size: 1rem; }
+
 .boton { display: inline-block; border: 0; border-radius: 6px; padding: 14px 24px; background: var(--luz); color: var(--noche); font: 700 1.05rem Familjen, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .boton:hover { background: #ffd987; }
 
-.servicios { padding-block: 88px; }
-.servicios h2 { margin-bottom: 36px; }
-.servicios article { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px 40px; padding-block: 28px; border-top: 2px solid #cbd9d8; }
-.servicios h3 { grid-row: span 2; }
 .ejemplo { color: #3f6272; font-size: 1rem; }
 
 .proceso { background: #fff; padding-block: 80px; }
@@ -55,6 +69,9 @@ nav a:hover { color: var(--luz); }
 footer { padding-block: 26px; font-size: 0.95rem; color: #3f6272; }
 
 @media (max-width: 760px) {
+  .muestra, .muestra:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; padding-block: 28px; }
+  .muestra:nth-of-type(even) > div { order: 0; }
+  .otros { grid-template-columns: 1fr; padding-block: 56px; }
   nav { gap: 16px; font-size: 0.95rem; }
   nav a[href="#servicios"] { display: none; }
   .portada { display: flex; flex-direction: column; }
@@ -62,10 +79,7 @@ footer { padding-block: 26px; font-size: 0.95rem; color: #3f6272; }
   .paisaje { order: 1; position: static; width: 100%; aspect-ratio: auto; height: 300px; object-position: 80% 30%; mask-image: linear-gradient(transparent, #000 25%); }
   nav { order: 0; }
   .hero { min-height: 0; padding-block: 16px 0; }
-  .servicios, .proceso, .contacto { padding-block: 56px; }
-  .servicios article { grid-template-columns: 1fr; }
-  .servicios h3 { grid-row: auto; }
-  .proceso ol { grid-template-columns: 1fr; }
+        .proceso ol { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
