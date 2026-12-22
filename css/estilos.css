@@ -20,7 +20,7 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0
 h3 { font-size: 1.3rem; line-height: 1.25; }
 
 .portada { position: relative; overflow: hidden; background: var(--noche); color: var(--niebla); }
-.paisaje { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 30%; }
+.paisaje { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 0; }
 /* Oscurece solo el lado del texto para que se lea sin tapar el faro */
 .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 20 34 / 0.88) 25%, rgb(8 20 34 / 0.45) 55%, transparent 72%); }
 nav, .hero { position: relative; z-index: 1; }
