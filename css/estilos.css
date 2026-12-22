@@ -19,8 +19,9 @@ h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -
 h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.015em; }
 h3 { font-size: 1.3rem; line-height: 1.25; }
 
-.portada { position: relative; overflow: hidden; background: var(--noche); color: var(--niebla); }
-.paisaje { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 0; }
+.portada { position: relative; overflow: hidden; background: #0c1a2d; color: var(--niebla); }
+/* Se ajusta al alto para que el faro nunca salga cortado */
+.paisaje { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; mask-image: linear-gradient(90deg, transparent, #000 30%); }
 /* Oscurece solo el lado del texto para que se lea sin tapar el faro */
 .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 20 34 / 0.88) 25%, rgb(8 20 34 / 0.45) 55%, transparent 72%); }
 nav, .hero { position: relative; z-index: 1; }
@@ -58,7 +59,7 @@ footer { padding-block: 26px; font-size: 0.95rem; color: #3f6272; }
   nav a[href="#servicios"] { display: none; }
   .portada { display: flex; flex-direction: column; }
   .portada::after { display: none; }
-  .paisaje { order: 1; position: static; height: 300px; object-position: 80% 30%; mask-image: linear-gradient(transparent, #000 25%); }
+  .paisaje { order: 1; position: static; width: 100%; aspect-ratio: auto; height: 300px; object-position: 80% 30%; mask-image: linear-gradient(transparent, #000 25%); }
   nav { order: 0; }
   .hero { min-height: 0; padding-block: 16px 0; }
   .servicios, .proceso, .contacto { padding-block: 56px; }
